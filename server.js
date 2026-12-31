@@ -30,8 +30,8 @@ app.post('/api/login', async (req, res) => {
             res.json({ success: false, message: 'Hatalı kullanıcı adı veya şifre!' });
         }
     } catch (err) {
-        console.error('Veritabanı hatası:', err);
-        res.status(500).json({ success: false, message: 'Sunucu veya veritabanı hatası oluştu.' });
+        console.error('Veritabanı hatası ayrıntısı:', err);
+        res.status(500).json({ success: false, message: `DB Hatası: ${err.message}` });
     }
 });
 

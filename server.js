@@ -3,22 +3,20 @@ const { Pool } = require('pg');
 const path = require('path');
 
 const app = express();
-const PORT = process.USER_PORT || 3000;
+const PORT = process.env.PORT || 3000;
 
-// PostgreSQL Bağlantı Ayarları
-// Kendi PostgreSQL şifreni buraya yazabilirsin (örn: 'postgres' veya belirlediğin şifre)
+// PostgreSQL Bağlantı Ayarları (Supabase + SSL desteği)
 const pool = new Pool({
-    user: 'postgres',
-    host: 'localhost',
-    database: 'kisisel_db',
-    password: '1234', // <--- PostgreSQL kurulumunda verdiğin şifreyi buraya yazabilirsin
-    port: 5432,
+    connectionString: process.env.DATABASE_URL || 'postgresql://postgres:Ber!1213S!opQQ@db.cahiflzbxcfzzzdlmqmp.supabase.co:5432/postgres',
+    ssl: {
+        rejectUnauthorized: false
+    }
 });
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
-// Giriş API Endpoint'i (Veritabanından kontrol eder)
+// Giriş API Endpoint'i (Supabase PostgreSQL veritabanından kontrol eder)
 app.post('/api/login', async (req, res) => {
     const { username, password } = req.body;
 

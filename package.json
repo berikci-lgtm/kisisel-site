@@ -1,0 +1,13 @@
+{
+  "name": "kisisel-site",
+  "version": "1.0.0",
+  "description": "Kisisel web sitesi ve PostgreSQL giris sistemi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.3"
+  }
+}

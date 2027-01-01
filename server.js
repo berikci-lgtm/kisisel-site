@@ -5,9 +5,9 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// PostgreSQL Bağlantı Ayarları (Supabase + SSL desteği)
+// PostgreSQL Bağlantı Ayarları (Render Environment Variable üzerinden Neon'a bağlanır)
 const pool = new Pool({
-    connectionString: process.env.DATABASE_URL || 'postgresql://postgres:Ber!1213S!opQQ@db.cahiflzbxcfzzzdlmqmp.supabase.co:5432/postgres',
+    connectionString: process.env.DATABASE_URL,
     ssl: {
         rejectUnauthorized: false
     }
@@ -16,7 +16,7 @@ const pool = new Pool({
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
-// Giriş API Endpoint'i (Supabase PostgreSQL veritabanından kontrol eder)
+// Giriş API Endpoint'i (Neon PostgreSQL veritabanından kontrol eder)
 app.post('/api/login', async (req, res) => {
     const { username, password } = req.body;
 
